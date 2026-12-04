@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 1: AI & AI Automation - Interactive Menu</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f0f4f8; text-align: center; padding: 20px; margin: 0; }
+    .card { max-width: 460px; margin: 20px auto; background: #ffffff; padding: 25px; border-radius: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+    .badge { display: inline-block; background: #e0f2fe; color: #0369a1; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; margin-bottom: 10px; }
+    h2 { color: #0f2942; margin: 5px 0 10px; font-size: 20px; }
+    p { color: #555; font-size: 14px; margin-bottom: 20px; }
+    .btn { display: block; padding: 15px; margin: 12px 0; border-radius: 8px; text-decoration: none; color: #fff; font-weight: bold; font-size: 15px; }
+    .b1 { background: #1a73e8; }
+    .b2 { background: #0d9488; }
+    .b3 { background: #7c3aed; }
+    .b4 { background: #dc2626; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <span class="badge">CHAPTER 1 • AI & AI AUTOMATION</span>
+    <h2 id="topic-title">Loading Topic...</h2>
+    <p>Choose how you want to explore this sub-topic:</p>
+    <a id="link-translate" class="btn b1" href="#" target="_blank">1. Translate in Any Language</a>
+    <a id="link-deep" class="btn b2" href="#" target="_blank">2. Deep Info & Colorful Images</a>
+    <a id="link-podcast" class="btn b3" href="#" target="_blank">3. Listen as Voice Podcast</a>
+    <a id="link-youtube" class="btn b4" href="#" target="_blank">4. Related YouTube Channels</a>
+  </div>
+
+  <script>
+    const topics = {
+      "1.1": {
+        title: "1.1 What is Artificial Intelligence (AI)? & Sense → Think → Act Loop",
+        translate: "PASTE_1.1_TRANSLATE_LINK",
+        deep: "PASTE_1.1_DEEP_INFO_LINK",
+        podcast: "PASTE_1.1_PODCAST_LINK",
+        youtube: "PASTE_1.1_YOUTUBE_LINK"
+      },
+      "1.2": {
+        title: "1.2 Types of AI: Narrow AI (ANI), General AI (AGI) & Super AI (ASI)",
+        translate: "PASTE_1.2_TRANSLATE_LINK",
+        deep: "PASTE_1.2_DEEP_INFO_LINK",
+        podcast: "PASTE_1.2_PODCAST_LINK",
+        youtube: "PASTE_1.2_YOUTUBE_LINK"
+      },
+      "1.3": {
+        title: "1.3 Real-Life Case Study: Raul John Aju & Mini Project",
+        translate: "PASTE_1.3_TRANSLATE_LINK",
+        deep: "PASTE_1.3_DEEP_INFO_LINK",
+        podcast: "PASTE_1.3_PODCAST_LINK",
+        youtube: "PASTE_1.3_YOUTUBE_LINK"
+      },
+      "1.4": {
+        title: "1.4 Why is AI Important? AI Across Different Professions",
+        translate: "PASTE_1.4_TRANSLATE_LINK",
+        deep: "PASTE_1.4_DEEP_INFO_LINK",
+        podcast: "PASTE_1.4_PODCAST_LINK",
+        youtube: "PASTE_1.4_YOUTUBE_LINK"
+      },
+      "1.5": {
+        title: "1.5 Real-Life Examples of AI & Automation in Action",
+        translate: "PASTE_1.5_TRANSLATE_LINK",
+        deep: "PASTE_1.5_DEEP_INFO_LINK",
+        podcast: "PASTE_1.5_PODCAST_LINK",
+        youtube: "PASTE_1.5_YOUTUBE_LINK"
+      },
+      "1.6": {
+        title: "1.6 Core Message: What This Topic Conveys",
+        translate: "PASTE_1.6_TRANSLATE_LINK",
+        deep: "PASTE_1.6_DEEP_INFO_LINK",
+        podcast: "PASTE_1.6_PODCAST_LINK",
+        youtube: "PASTE_1.6_YOUTUBE_LINK"
+      },
+      "1.7": {
+        title: "1.7 Visual Recap: Foundations of AI Mind Map",
+        translate: "PASTE_1.7_TRANSLATE_LINK",
+        deep: "PASTE_1.7_DEEP_INFO_LINK",
+        podcast: "PASTE_1.7_PODCAST_LINK",
+        youtube: "PASTE_1.7_YOUTUBE_LINK"
+      },
+      "1.8": {
+        title: "1.8 Game: Detective Case File — AI, Automation, or Both?",
+        translate: "PASTE_1.8_TRANSLATE_LINK",
+        deep: "PASTE_1.8_DEEP_INFO_LINK",
+        podcast: "PASTE_1.8_PODCAST_LINK",
+        youtube: "PASTE_1.8_YOUTUBE_LINK"
+      },
+      "1.9": {
+        title: "1.9 Part I Wrap-Up & Three Golden Rules",
+        translate: "PASTE_1.9_TRANSLATE_LINK",
+        deep: "PASTE_1.9_DEEP_INFO_LINK",
+        podcast: "PASTE_1.9_PODCAST_LINK",
+        youtube: "PASTE_1.9_YOUTUBE_LINK"
+      },
+      "1.10": {
+        title: "1.10 What is AI Automation?",
+        translate: "PASTE_1.10_TRANSLATE_LINK",
+        deep: "PASTE_1.10_DEEP_INFO_LINK",
+        podcast: "PASTE_1.10_PODCAST_LINK",
+        youtube: "PASTE_1.10_YOUTUBE_LINK"
+      },
+      "1.11": {
+        title: "1.11 Types of AI Automation",
+        translate: "PASTE_1.11_TRANSLATE_LINK",
+        deep: "PASTE_1.11_DEEP_INFO_LINK",
+        podcast: "PASTE_1.11_PODCAST_LINK",
+        youtube: "PASTE_1.11_YOUTUBE_LINK"
+      },
+      "1.12": {
+        title: "1.12 Each Type Explained with Real-Life Examples",
+        translate: "PASTE_1.12_TRANSLATE_LINK",
+        deep: "PASTE_1.12_DEEP_INFO_LINK",
+        podcast: "PASTE_1.12_PODCAST_LINK",
+        youtube: "PASTE_1.12_YOUTUBE_LINK"
+      },
+      "1.13": {
+        title: "1.13 Why is AI Automation Important? (Scope & Limitations)",
+        translate: "PASTE_1.13_TRANSLATE_LINK",
+        deep: "PASTE_1.13_DEEP_INFO_LINK",
+        podcast: "PASTE_1.13_PODCAST_LINK",
+        youtube: "PASTE_1.13_YOUTUBE_LINK"
+      },
+      "1.14": {
+        title: "1.14 Real-Life Examples in Industry & Robotics",
+        translate: "PASTE_1.14_TRANSLATE_LINK",
+        deep: "PASTE_1.14_DEEP_INFO_LINK",
+        podcast: "PASTE_1.14_PODCAST_LINK",
+        youtube: "PASTE_1.14_YOUTUBE_LINK"
+      },
+      "1.15": {
+        title: "1.15 Core Message: Turning Intelligence into Action",
+        translate: "PASTE_1.15_TRANSLATE_LINK",
+        deep: "PASTE_1.15_DEEP_INFO_LINK",
+        podcast: "PASTE_1.15_PODCAST_LINK",
+        youtube: "PASTE_1.15_YOUTUBE_LINK"
+      },
+      "1.16": {
+        title: "1.16 Visual Recap: AI Automation Mind Map",
+        translate: "PASTE_1.16_TRANSLATE_LINK",
+        deep: "PASTE_1.16_DEEP_INFO_LINK",
+        podcast: "PASTE_1.16_PODCAST_LINK",
+        youtube: "PASTE_1.16_YOUTUBE_LINK"
+      },
+      "1.17": {
+        title: "1.17 Game: Detective Case File — AI Only, Automation Only, or AI Automation?",
+        translate: "PASTE_1.17_TRANSLATE_LINK",
+        deep: "PASTE_1.17_DEEP_INFO_LINK",
+        podcast: "PASTE_1.17_PODCAST_LINK",
+        youtube: "PASTE_1.17_YOUTUBE_LINK"
+      },
+      "1.18": {
+        title: "1.18 Difference Between AI and AI Automation (Flowchart Format)",
+        translate: "PASTE_1.18_TRANSLATE_LINK",
+        deep: "PASTE_1.18_DEEP_INFO_LINK",
+        podcast: "PASTE_1.18_PODCAST_LINK",
+        youtube: "PASTE_1.18_YOUTUBE_LINK"
+      }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("topic") || "1.1";
+    const data = topics[id] || topics["1.1"];
+
+    document.getElementById("topic-title").innerText = data.title;
+    document.getElementById("link-translate").href = data.translate;
+    document.getElementById("link-deep").href = data.deep;
+    document.getElementById("link-podcast").href = data.podcast;
+    document.getElementById("link-youtube").href = data.youtube;
+  </script>
+</body>
+</html>
